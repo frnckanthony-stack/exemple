@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarthe — La rivière des châteaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#26352D;--bg-deep:#15221C;--surface:#34483D;--ink:#F4F1E8;--ink-dim:#C8CEC4;--accent:#C8A66A;--accent-2:#D9C9A5;--line:rgba(244,241,232,.14);--serif:'Fraunces',serif;--sans:'Work Sans',sans-serif;--mono:'Space Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg-deep)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1000px 600px at 5% -10%,rgba(200,166,106,.14),transparent 60%),radial-gradient(900px 600px at 100% 15%,rgba(217,201,165,.1),transparent 55%),radial-gradient(750px 550px at 50% 100%,rgba(81,112,91,.14),transparent 60%)}
+.wrap{max-width:960px;margin:0 auto;padding-left:clamp(24px,6vw,64px);padding-right:clamp(24px,6vw,64px)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px clamp(24px,6vw,64px) 64px;overflow:hidden;isolation:isolate}
+.hero-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.hero-svg path{fill:none;stroke:var(--accent-2);stroke-width:1.4;stroke-linecap:round;opacity:.45}
+.hero-svg path.riverline{stroke:var(--accent);stroke-width:2.4;opacity:.9;stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 2.8s cubic-bezier(.22,.8,.28,1) .2s forwards}
+.hero-svg circle{fill:var(--accent);opacity:0;animation:dot-in .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes dot-in{to{opacity:.9}}
+.eyebrow,.hero h1,.tagline{position:relative;z-index:1;opacity:0;animation:rise 1s ease .15s forwards}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);margin-bottom:22px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(64px,15vw,156px);line-height:.92;letter-spacing:-.01em;animation-delay:.3s}
+.hero h1 em{font-weight:300;color:var(--accent)}
+.tagline{max-width:620px;margin-top:28px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(19px,2.6vw,24px);color:var(--ink-dim);animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.scroll-cue{position:absolute;bottom:36px;left:clamp(24px,6vw,64px);z-index:1;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-dim);display:flex;align-items:center;gap:10px;opacity:.7}
+.scroll-cue .bar{width:24px;height:1px;background:var(--ink-dim)}
+
+/* SECTIONS */
+section{position:relative;z-index:1;padding-top:88px;padding-bottom:88px;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,42px)}
+.section-num{font-family:var(--mono);font-size:12px;color:var(--accent-2);letter-spacing:.1em}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fact{background:var(--bg);padding:28px 24px;transition:background .35s}
+.fact:hover{background:var(--surface)}
+.fact-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+.fact-value{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);font-weight:500;color:var(--accent);line-height:1.2}
+.fact-sub{margin-top:6px;font-size:13px;color:var(--ink-dim)}
+.stop{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.stop:first-child{padding-top:0}
+.stop-index{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:4px}
+.stop h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.4vw,25px);margin-bottom:6px}
+.stop p{color:var(--ink-dim);font-size:15px;max-width:60ch}
+.stop-img{display:block;margin:20px 0;max-width:600px;width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 15px 40px rgba(0,0,0,.22)}
+.legend-box{background:var(--surface);border-left:3px solid var(--accent);padding:36px clamp(24px,4vw,48px);box-shadow:0 20px 50px rgba(0,0,0,.14)}
+.legend-box p{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.4vw,24px);line-height:1.5}
+.cite{display:block;margin-top:18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2)}
+
+/* MESSAGE */
+.vow{text-align:center;padding-top:110px;padding-bottom:110px;isolation:isolate}
+.glyph{font-size:28px;color:var(--accent);margin-bottom:28px}
+.vow p{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(22px,3.4vw,32px);line-height:1.5;max-width:720px;margin:0 auto}
+.heart{margin-top:35px;font-size:32px;color:var(--accent);animation:heartbeat 2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* CARTES EN FILIGRANE */
+.carte{position:absolute;pointer-events:none;overflow:visible;z-index:0}
+.carte path{fill:#6F9A7E;fill-opacity:.2;stroke:#D9C9A5;stroke-opacity:.32;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.carte-gabon{top:40px;right:4%;width:clamp(150px,26vw,340px)}
+.carte-france{bottom:70px;left:3%;width:clamp(170px,30vw,390px)}
+.vow .carte{z-index:-1}
+
+/* PIED DE PAGE */
+footer{position:relative;z-index:1;padding:72px 24px 56px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+.video-slot{width:100%;max-width:640px}
+.video-slot iframe{width:100%;aspect-ratio:16/9;border:0;display:block;border-radius:10px}
+.fname{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-dim)}
+.small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);opacity:.6}
+
+@media (max-width:560px){
+  .stop{grid-template-columns:36px 1fr}
+  .carte-gabon{top:14px;right:10px;width:125px}
+  .carte-france{left:6px;width:165px}
+  .carte path{fill-opacity:.14;stroke-opacity:.24}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-svg path.riverline{animation:none;stroke-dashoffset:0}
+  .eyebrow,.hero h1,.tagline,.heart{animation:none;opacity:1}
+  .hero-svg circle{animation:none;opacity:.9}
+}
+
+/* TAILLES, ÉTAPES ET ANIMATION DES CARTES */
+.carte-gabon{width:clamp(125px,21vw,275px)}
+.carte-france{width:clamp(140px,24vw,315px)}
+.stop{position:relative;isolation:isolate;overflow:hidden;padding-bottom:140px}
+.vow{overflow:hidden}
+.stop .carte{z-index:-1}
+.stop .carte-gabon{top:14px;right:8px;width:clamp(70px,10vw,110px)}
+.stop .carte-france{bottom:14px;left:8px;width:clamp(80px,12vw,120px)}
+.carte{opacity:0;transition:transform 1.6s cubic-bezier(.22,.8,.28,1),opacity 1.2s ease}
+.carte-gabon{transform:translateX(-100vw)}
+.carte-france{transform:translateX(100vw)}
+.visible > .carte{opacity:1;transform:none}
+@media (max-width:560px){
+  .carte-gabon{width:105px}
+  .carte-france{width:140px}
+  .stop{padding-bottom:110px}
+  .stop .carte-gabon{width:62px}
+  .stop .carte-france{width:80px}
+}
+@media (prefers-reduced-motion:reduce){
+  .carte{transition:none;transform:none;opacity:1}
+}
+
+/* TEXTES DU PARCOURS : ils sortent de la brume */
+.anim .brume{opacity:0;filter:blur(10px);transform:translateY(12px);transition:opacity 1.2s ease,filter 1.4s ease,transform 1.4s ease}
+.anim .visible .brume{opacity:1;filter:none;transform:none}
+.anim .visible h2, .anim .visible .stop-index{transition-delay:.2s}
+.anim .visible h3, .anim .visible .section-num{transition-delay:.5s}
+.anim .visible p.brume{transition-delay:.9s}
+@media (prefers-reduced-motion:reduce){
+  .anim .brume{opacity:1;filter:none;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<svg class="hero-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="riverline" d="M -20,170 C 80,130 150,250 250,280 C 350,310 380,190 490,230 C 600,270 580,390 700,410 C 820,430 800,530 920,550 C 1030,570 1080,480 1220,510"/>
+  <path d="M -20,620 C 130,570 240,680 390,640 C 540,600 650,720 810,670 C 960,620 1080,740 1220,690"/>
+  <circle cx="-20" cy="170" r="4" style="animation-delay:.4s"/>
+  <circle cx="250" cy="280" r="4" style="animation-delay:1.1s"/>
+  <circle cx="490" cy="230" r="4" style="animation-delay:1.8s"/>
+  <circle cx="700" cy="410" r="4" style="animation-delay:2.3s"/>
+  <circle cx="920" cy="550" r="4" style="animation-delay:2.8s"/>
+</svg>
+<p class="eyebrow">Rivière de l'ouest de la France · Bassin de la Loire</p>
+<h1>Sar<em>t</em>he</h1>
+<p class="tagline">Des paysages paisibles de l'Orne jusqu'à la Maine, la Sarthe traverse les villes, les villages et les paysages de l'ouest de la France avant de poursuivre son chemin vers la Loire.</p>
+<div class="scroll-cue"><span class="bar"></span>Découvrir la rivière</div>
+</header>
+
+<section class="wrap">
+<div class="section-head"><h2>En chiffres</h2><span class="section-num">01 — REPÈRES</span></div>
+<div class="facts-grid">
+<div class="fact"><div class="fact-label">Longueur</div><div class="fact-value">≈ 313 km</div><div class="fact-sub">de sa source jusqu'à sa confluence avec la Mayenne</div></div>
+<div class="fact"><div class="fact-label">Source</div><div class="fact-value">Orne</div><div class="fact-sub">la rivière prend naissance dans le département de l'Orne</div></div>
+<div class="fact"><div class="fact-label">Bassin versant</div><div class="fact-value">≈ 16 000 km²</div><div class="fact-sub">un bassin qui couvre une partie importante du nord-ouest de la France</div></div>
+<div class="fact"><div class="fact-label">Confluence</div><div class="fact-value">Maine</div><div class="fact-sub">la Sarthe rejoint la Mayenne pour former la Maine</div></div>
+<div class="fact"><div class="fact-label">Région principale</div><div class="fact-value">Pays de la Loire</div><div class="fact-sub">la rivière traverse notamment la Sarthe et le Maine-et-Loire</div></div>
+<div class="fact"><div class="fact-label">Particularité</div><div class="fact-value">Vallées &amp; châteaux</div><div class="fact-sub">un parcours marqué par le patrimoine, les paysages et les villages</div></div>
+</div>
+</section>
+
+<section class="wrap">
+<div class="section-head"><h2>Le voyage de la rivière</h2><span class="section-num">02 — PARCOURS</span></div>
+
+<div class="stop"><div class="stop-index">01</div><div>
+<h3>Les sources — dans l'Orne</h3>
+<p>La Sarthe prend naissance dans le département de l'Orne, en Normandie. À ses débuts, la rivière traverse des paysages ruraux et boisés avant de poursuivre progressivement sa route vers le sud-ouest.</p>
+<img class="stop-img" src="https://camping.fresnaysursarthe.fr/wp-content/uploads/2023/05/canoes-camping-le-sans-souci.webp" alt="La Sarthe dans son environnement naturel">
+</div></div>
+
+<div class="stop"><div class="stop-index">02</div><div>
+<h3>Alençon — la rivière entre Normandie et Maine</h3>
+<p>La Sarthe traverse Alençon, ville historique située au cœur d'un territoire marqué par le patrimoine et les paysages bocagers. La rivière accompagne ici une ville dont l'histoire est intimement liée aux échanges et aux activités du territoire.</p>
+<img class="stop-img" src="https://www.campusterreetavenir.fr/wp-content/uploads/2022/03/alencon-superbe-ville-scaled.jpg" alt="La Sarthe à Alençon">
+</div></div>
+
+<div class="stop"><div class="stop-index">03</div><div>
+<h3>Le Mans — au cœur de la vallée</h3>
+<p>En poursuivant son cours, la Sarthe atteint Le Mans. La rivière traverse cette ville historique avant de continuer vers le sud-ouest. Entre patrimoine ancien, quais et paysages urbains, la Sarthe devient un véritable fil conducteur du territoire.</p>
+<img class="stop-img" src="https://www.lasourisglobe-trotteuse.fr/wp-content/uploads/2024/06/Le-Mans-1.jpg" alt="La Sarthe au Mans">
+</div></div>
+
+<div class="stop"><div class="stop-index">04</div><div>
+<h3>Sablé-sur-Sarthe — entre rivière et patrimoine</h3>
+<p>Plus au sud, la Sarthe traverse Sablé-sur-Sarthe. La rivière accompagne le château et les paysages de la ville, offrant un cadre où l'eau et le patrimoine se rencontrent. Cette partie du parcours révèle une Sarthe plus paisible, bordée de villages et de campagnes.</p>
+<img class="stop-img" src="https://www.sablesursarthe.fr/wp-content/uploads/2024/09/DJI_0082-2048x1535.jpg" alt="La Sarthe à Sablé-sur-Sarthe">
+</div></div>
+
+<div class="stop"><div class="stop-index">05</div><div>
+<h3>La confluence — vers la Maine et la Loire</h3>
+<p>Après avoir parcouru son chemin à travers l'ouest de la France, la Sarthe rejoint la Mayenne. Les deux rivières forment alors la Maine, qui poursuit son cours vers la Loire à Angers. Ainsi, la Sarthe ne disparaît pas : elle poursuit son voyage à travers un autre grand cours d'eau jusqu'à l'océan Atlantique.</p>
+<img class="stop-img" src="https://upload.wikimedia.org/wikipedia/commons/0/03/La_Maine_a_Angers.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled" alt="La Maine à Angers">
+</div></div>
+</section>
+
+<section class="wrap">
+<div class="legend-box">
+<p>« De ses premières eaux dans l'Orne jusqu'à la Maine, la Sarthe traverse un paysage façonné par les siècles. Elle relie les villes, les villages et les châteaux, comme un fil discret qui accompagne l'histoire de tout un territoire. »</p>
+<span class="cite">Sarthe · Vallées de l'ouest de la France</span>
+</div>
+</section>
+
+<section class="wrap vow">
+<div class="glyph">〜</div>
+<p>Comme la Sarthe qui traverse les terres, les villes et les paysages avant de rejoindre d'autres eaux pour poursuivre son voyage, l'amour sait lui aussi avancer. Il traverse les années, les distances et les épreuves, tout en gardant son chemin. Aujourd'hui, deux chemins se rencontrent pour n'en former plus qu'un. Que leur amour soit paisible comme une rivière, solide comme les pierres de ses châteaux et éternel comme les eaux qui poursuivent leur route vers l'océan.</p>
+<div class="heart">♥</div>
+</section>
+
+<footer>
+<div class="video-slot">
+<iframe src="https://www.youtube.com/embed/UyFkElqCzMg?si=Vy5cc_n8iPwqP67O" title="Vidéo de la Sarthe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+<p class="fname">Sarthe · la rivière des châteaux</p>
+<p class="small">Une rivière · des paysages · une histoire · un amour</p>
+</footer>
+
+<script>
+(function(){
+  // contours simplifiés : longitude,latitude
+  const gabon = ["9.6,1 11.35,1 11.35,2.17 11.7,2.32 13.29,2.16 13.2,1.23 14.18,1.38 14.47,.9 14.28,.3 13.9,-.2 14.45,-.6 14.5,-1.4 14.45,-1.95 14.1,-2.45 13.85,-2.1 13,-2.4 12.45,-1.9 11.8,-2.35 11.55,-2.85 11.95,-3.4 11.13,-3.95 10.3,-3 9.6,-2.4 9.3,-1.9 8.75,-1.1 8.7,-.65 9.05,-.75 9.3,-.35 9.3,.3 9.95,.1 9.5,.4 9.35,.65"];
+  const france = [
+    "2.5,51.07 4.2,50.25 4.8,50.15 4.85,49.8 5.8,49.55 6.7,49.2 8.2,48.97 7.6,48 7.55,47.58 7,47.45 6.1,46.6 6.1,46.25 6.8,46.4 7,45.9 6.8,45.75 7.15,45.25 6.65,45.1 7,44.7 6.9,44.2 7.7,44.1 7.5,43.78 6.65,43.2 5.35,43.3 4.8,43.38 4,43.55 3.1,43.1 3.17,42.43 1.7,42.5 .7,42.8 -.7,42.9 -1.78,43.36 -1.45,43.6 -1.25,44.6 -1.1,45.55 -.75,45.1 -1.2,45.7 -1.15,46.3 -2.1,46.8 -2.15,47.25 -2.5,47.3 -3.3,47.7 -4.35,47.82 -4.7,48.05 -4.3,48.15 -4.75,48.4 -3,48.82 -2.7,48.55 -2,48.65 -1.4,48.63 -1.6,49.2 -1.94,49.72 -1.25,49.68 -1.1,49.36 0,49.3 .1,49.7 1.2,49.95 1.6,50.2 1.6,50.87",
+    "9.35,43 9.55,42.1 9.25,41.38 8.8,41.6 8.55,42.35 9.3,42.7"
+  ];
+  function carte(classe, formes){
+    const f = formes.map(s => s.split(" ").map(p => p.split(",").map(Number)));
+    const k = Math.cos(f[0].reduce((t,p) => t + p[1], 0) / f[0].length * Math.PI / 180);
+    const xs = f.flat().map(p => p[0]*k), ys = f.flat().map(p => p[1]);
+    const x0 = Math.min(...xs), y1 = Math.max(...ys);
+    const w = Math.max(...xs) - x0, h = y1 - Math.min(...ys), e = 400 / Math.max(w,h);
+    const d = f.map(s => "M" + s.map(p => ((p[0]*k-x0)*e).toFixed(1) + "," + ((y1-p[1])*e).toFixed(1)).join(" L") + "Z").join("");
+    return `<svg class="carte ${classe}" viewBox="-6 -6 ${w*e+12} ${h*e+12}" aria-hidden="true"><path d="${d}"/></svg>`;
+  }
+  const cartes = carte("carte-gabon", gabon) + carte("carte-france", france);
+  // titre « Le voyage de la rivière » et les 5 étapes
+  const titre = document.querySelector(".stop").parentElement.querySelector(".section-head");
+  titre.querySelectorAll("h2, .section-num").forEach(t => t.classList.add("brume"));
+  document.querySelectorAll(".stop-index, .stop h3, .stop p").forEach(t => t.classList.add("brume"));
+  if ("IntersectionObserver" in window) document.documentElement.classList.add("anim");
+
+  const zones = document.querySelectorAll(".hero, .stop, .vow");
+  zones.forEach(s => s.insertAdjacentHTML("afterbegin", cartes));
+
+  // les cartes glissent à chaque fois que la partie arrive à l'écran
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(entrees => entrees.forEach(e => {
+      if (e.intersectionRatio >= .2) e.target.classList.add("visible");
+      else if (!e.isIntersecting) e.target.classList.remove("visible");
+    }), { threshold: [0, .2] });
+    requestAnimationFrame(() => requestAnimationFrame(() => [...zones, titre].forEach(z => obs.observe(z))));
+  } else {
+    zones.forEach(z => z.classList.add("visible"));
+  }
+})();
+</script>
+</body>
+</html>
