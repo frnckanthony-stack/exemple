@@ -129,6 +129,11 @@ h3{font-size:clamp(17px,2vw,21px)}
 .value{font-size:clamp(19px,2.2vw,23px)}
 .tagline{font-size:clamp(17px,2.2vw,20px)}
 .legend p,.vow p{font-size:clamp(17px,2.4vw,23px)}
+
+/* les photos bougent légèrement */
+.stop img{animation:flotte 6s ease-in-out infinite alternate}
+.stop:nth-of-type(even) img{animation-duration:7.5s;animation-direction:alternate-reverse}
+@keyframes flotte{from{translate:0 -3px;rotate:-.5deg}to{translate:0 4px;rotate:.5deg}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
@@ -252,7 +257,7 @@ const fleurs = [0, 7, 14].map((d, i) => `<b style="animation-delay:-${d}s;bottom
 document.querySelectorAll("section").forEach(s => s.insertAdjacentHTML("afterbegin", `<div class="riviere" aria-hidden="true"><i></i><i></i><i></i>${fleurs}</div>`));
 </script>
 <script>
-const pirogue = '<div class="pirogue" aria-hidden="true"><svg viewBox="0 0 140 60"><g fill="#E9C97F"><path d="M2 36 Q70 48 138 32 Q120 54 70 55 Q25 54 2 36Z"/><circle cx="70" cy="12" r="6"/><path d="M64 20 Q72 16 77 22 L80 42 L62 43Z"/></g><path d="M58 18 L96 56" stroke="#E9C97F" stroke-width="3" stroke-linecap="round"/></svg></div>';
+const pirogue = '<div class="pirogue" aria-hidden="true"><svg viewBox="0 0 140 60"><g fill="#E9C97F"><path d="M2 36 Q70 48 138 32 Q120 54 70 55 Q25 54 2 36Z"/><circle cx="44" cy="15" r="6"/><path d="M37 24 Q45 19 51 25 L55 42 L36 41Z"/><circle cx="96" cy="14" r="6"/><path d="M89 24 Q95 18 103 23 L106 40 L86 42Z"/></g><path d="M40 28 L18 56" stroke="#E9C97F" stroke-width="3" stroke-linecap="round"/><path d="M70 20 C60 13 62 5 67 6 C69 6 70 8 70 9 C70 8 71 6 73 6 C78 5 80 13 70 20Z" fill="#F2A6B8"/></svg></div>';
 document.querySelectorAll(".hero, .vow, footer").forEach(z => z.insertAdjacentHTML("beforeend", pirogue));
 const barque = document.querySelector(".pirogue");
 if (barque) document.querySelector("#parcours").appendChild(barque.cloneNode(true));
