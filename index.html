@@ -134,6 +134,11 @@ h3{font-size:clamp(17px,2vw,21px)}
 .stop img{animation:flotte 6s ease-in-out infinite alternate}
 .stop:nth-of-type(even) img{animation-duration:7.5s;animation-direction:alternate-reverse}
 @keyframes flotte{from{translate:0 -3px;rotate:-.5deg}to{translate:0 4px;rotate:.5deg}}
+
+/* PÉTALES ROSES qui tombent sur la première page */
+.petale{position:absolute;top:-30px;z-index:-1;pointer-events:none;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#FFE3EC,#F2A6B8 60%,#E27E9C);box-shadow:0 0 8px rgba(242,166,184,.45);animation:chute linear infinite}
+@keyframes chute{0%{transform:translate(0,0) rotate(0) rotateY(0)}25%{transform:translate(35px,27vh) rotate(90deg) rotateY(90deg)}50%{transform:translate(-15px,54vh) rotate(180deg) rotateY(180deg)}75%{transform:translate(30px,81vh) rotate(270deg) rotateY(270deg)}100%{transform:translate(0,110vh) rotate(360deg) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.petale{display:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
@@ -261,6 +266,15 @@ const pirogue = '<div class="pirogue" aria-hidden="true"><svg viewBox="0 0 140 6
 document.querySelectorAll(".hero, .vow, footer").forEach(z => z.insertAdjacentHTML("beforeend", pirogue));
 const barque = document.querySelector(".pirogue");
 if (barque) document.querySelector("#parcours").appendChild(barque.cloneNode(true));
+</script>
+<script>
+for (let i = 0; i < 34; i++) {
+  const p = document.createElement("span");
+  const t = 7 + Math.random() * 11;
+  p.className = "petale";
+  p.style.cssText = `left:${Math.random()*98}%;width:${t}px;height:${t}px;opacity:${.45 + Math.random()*.5};animation-duration:${9 + Math.random()*9}s;animation-delay:-${Math.random()*18}s`;
+  document.querySelector(".hero").appendChild(p);
+}
 </script>
 </body>
 </html>
